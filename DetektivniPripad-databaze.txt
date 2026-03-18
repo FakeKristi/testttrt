@@ -1,0 +1,65 @@
+CREATE DATABASE DetektivniPripad;
+USE DetektivniPripad;
+
+Tabulka podezřelých osob
+CREATE TABLE Podezreli (
+    Id_podezrely INT AUTO_INCREMENT PRIMARY KEY,
+    Jmeno VARCHAR(50),
+    Prijmeni VARCHAR(50),
+    Vek INT,
+    Adresa VARCHAR(100),
+    Alibi VARCHAR(255)
+);
+
+Tabulka svědků
+CREATE TABLE Svedci (
+    Id_svedek INT AUTO_INCREMENT PRIMARY KEY,
+    Jmeno VARCHAR(50),
+    Prijmeni VARCHAR(50),
+    Kontakt VARCHAR(50),
+    Vypoved TEXT
+);
+
+Tabulka důkazů
+CREATE TABLE Dukazy (
+    ID_dukaz INT AUTO_INCREMENT PRIMARY KEY,
+    Typ VARCHAR(50),
+    Popis TEXT,
+    NalezenoKde VARCHAR(100),
+    NalezenoKdy DATETIME,
+    SpojenoSPodezrelym INT
+);
+
+Tabulka telefonních hovorů
+CREATE TABLE TelefonniHovory (
+    ID_hovor INT AUTO_INCREMENT PRIMARY KEY,
+    VolajiciID INT,
+    PrijemceID INT,
+    Cas DATETIME,
+    Delka INT -- délka hovoru v sekundách
+);
+
+
+
+INSERT INTO Podezreli (Jmeno, Prijmeni, Vek, Adresa, Alibi) VALUES
+('Jan', 'Novák', 35, 'Praha 1, Ulice 5', 'Byl doma se svou ženou'),
+('Karel', 'Dvořák', 42, 'Brno, Náměstí 3', 'Nemá doložené alibi'),
+('Lucie', 'Procházková', 29, 'Plzeň, Ulice 8', 'Byla na služební cestě'),
+('Marek', 'Svoboda', 38, 'Ostrava, Ulice 10', 'Nemá doložené alibi'),
+('Pavel', 'Kučera', 31, 'Liberec, Sídliště 12', 'Byl u rodičů'),
+('Anna', 'Veselá', 27, 'Karlovy Vary, Lázeňská 3', 'Nemá doložené alibi');
+
+INSERT INTO Svedci (Jmeno, Prijmeni, Kontakt, Vypoved) VALUES
+('Eva', 'Malá', 'eva.mala@email.com', 'Viděla muže ve žluté bundě utíkat pryč.'),
+('Petr', 'Velký', 'petr.velky@email.com', 'Slyšel hádku kolem 22:30 v parku.'),
+('Klára', 'Novotná', 'klara.novotna@email.com', 'Viděla podezřelého u bankomatu v 22:20.');
+
+INSERT INTO Dukazy (Typ, Popis, NalezenoKde, NalezenoKdy, SpojenoSPodezrelym) VALUES
+('Otisky prstů', 'Otisky nalezené na vražedné zbrani', 'Zahrádka před restaurací', '2026-03-10 23:00:00', 2),
+('Videozáznam', 'Bezpečnostní kamera zachytila podezřelého', 'Obchodní centrum s restaurací', '2026-03-10 22:45:00', 6),
+('Doklad', 'Platební karta nalezená na místě činu', 'Parkoviště', '2026-03-10 22:50:00', 6);
+
+INSERT INTO TelefonniHovory (VolajiciID, PrijemceID, Cas, Delka) VALUES
+(2, 4, '2026-03-10 22:20:00', 120),
+(5, 2, '2026-03-10 22:25:00', 90),
+(3, 2, '2026-03-10 22:35:00', 60);

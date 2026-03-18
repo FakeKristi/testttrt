@@ -1,0 +1,17 @@
+Výpověď svědka 1:
+"Viděl jsem podezřelého číslo 2 poblíž místa činu kolem 22:30. Choval se nervózně a několikrát se rozhlížel."
+
+Výpověď svědka 2:
+"Slyšela jsem hluk kolem 22:45. Z okna jsem zahlédla postavu, ale bylo šero a nepoznala jsem tvář."
+
+Výpověď svědka 3:
+"Podezřelý číslo 4 byl ve stejné restauraci jako oběť večer před činem. Zdálo se, že se hádali."
+
+Výpověď svědka 1:
+"Kolem půlnoci jsem viděl auto, které rychle odjíždělo od místa činu. Barva byla tmavá, možná černá nebo tmavě modrá."
+
+Výpověď svědka 2:
+"Podezřelý číslo 6 byl druhý den ráno viděn, jak si kupuje nové oblečení. Říkal, že se mu na starém něco roztrhlo."
+
+Výpověď svědka 3:
+"Oběť jsem znal dobře, říkal, že se bojí, že se mu něco stane. Poslední týden byl hodně nervózní."
